@@ -74,7 +74,7 @@ function OrdersMockup() {
   const orders = [
     { id: '#4821', slot: 'proxy-07', state: 'Выдано', lead: true },
     { id: '#4822', slot: 'proxy-03', state: 'Выдано', lead: true },
-    { id: '#4823', slot: 'proxy-11', state: 'Проверка оплаты', lead: false },
+    { id: '#4823', slot: 'proxy-11', state: 'Проверка', lead: false },
   ]
   const slots = [true, true, true, true, true, false]
 
@@ -86,7 +86,7 @@ function OrdersMockup() {
         {orders.map((order) => (
           <div
             key={order.id}
-            className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-2 text-xs"
+            className="flex items-center gap-1.5 rounded-lg border border-white/8 bg-white/[0.02] px-2 py-2 text-xs"
           >
             <span className="font-mono text-muted">{order.id}</span>
             <span className="truncate font-mono text-zinc-300">{order.slot}</span>
@@ -129,9 +129,9 @@ function OrdersMockup() {
 
 function RadarMockup() {
   const rows = [
-    { text: 'Ищу, кто делает кухню 3.2 м', score: 9, lead: true },
-    { text: 'Продам диван б/у, самовывоз', score: 2, lead: false },
-    { text: 'Нужен бот для сбора заявок', score: 8, lead: true },
+    { text: 'Ищу, кто сделает кухню', score: 9, lead: true },
+    { text: 'Продам диван б/у', score: 2, lead: false },
+    { text: 'Нужен бот для заявок', score: 8, lead: true },
   ]
 
   return (
@@ -192,7 +192,7 @@ function SpreadMockup() {
 
   return (
     <div className="flex h-full flex-col justify-between gap-3">
-      <MockupHead title="Цены поставщиков · 7 дней" meta="Маржа 21.5%" live />
+      <MockupHead title="Цены · 7 дней" meta="Маржа 21.7%" live />
 
       <svg viewBox="0 0 300 100" className="h-auto w-full" role="presentation">
         <defs>
@@ -226,9 +226,9 @@ function SpreadMockup() {
       </svg>
 
       <dl className="space-y-1 text-[11px]">
-        <PriceRow className="bg-slate-400" label="Поставщик А" value="420 BYN" />
-        <PriceRow className="bg-emerald-500" label="Поставщик Б" value="395 BYN" />
-        <PriceRow className="border-t border-dashed border-zinc-500" label="Конкурент" value="690 BYN" />
+        <PriceRow className="bg-slate-400" label="Поставщик А" value="5 200 руб." />
+        <PriceRow className="bg-emerald-500" label="Поставщик Б" value="4 900 руб." />
+        <PriceRow className="border-t border-dashed border-zinc-500" label="Конкурент" value="8 900 руб." />
       </dl>
 
       <div className="flex items-center justify-between gap-2 border-t border-white/8 pt-2.5 text-[11px] text-muted">
@@ -388,10 +388,10 @@ function MediaMockup() {
 
 function FlowMockup() {
   const nodes = [
-    { label: 'Telegram', icon: MessageSquare },
-    { label: 'n8n', icon: Workflow },
-    { label: 'LLM', icon: Brain },
-    { label: 'CRM', icon: Database },
+    { label: 'Telegram', short: 'TG', icon: MessageSquare },
+    { label: 'n8n', short: 'n8n', icon: Workflow },
+    { label: 'LLM', short: 'LLM', icon: Brain },
+    { label: 'CRM', short: 'CRM', icon: Database },
   ]
   const bars = [38, 52, 46, 64, 58, 76, 92]
 
@@ -404,10 +404,11 @@ function FlowMockup() {
           const Icon = node.icon
           return (
             <Fragment key={node.label}>
-              <div className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg border border-white/8 bg-white/[0.02] px-1 py-2">
+              <div className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg border border-white/8 bg-white/[0.02] px-0.5 py-2 sm:px-1">
                 <Icon className="h-3.5 w-3.5 text-zinc-300" />
                 <span className="w-full truncate text-center text-[10px] text-zinc-400">
-                  {node.label}
+                  <span className="min-[360px]:hidden">{node.short}</span>
+                  <span className="hidden min-[360px]:inline">{node.label}</span>
                 </span>
               </div>
               {index < nodes.length - 1 ? (

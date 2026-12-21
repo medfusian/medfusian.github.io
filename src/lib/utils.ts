@@ -2,14 +2,18 @@ export function cn(...classes: Array<string | false | null | undefined>): string
   return classes.filter(Boolean).join(' ')
 }
 
-/** Форматирование денег: 7 100 BYN */
-export function formatMoney(value: number): string {
+/** Число с разрядами: 212 000 */
+export function formatNumber(value: number): string {
   const rounded = Math.round(value)
   const sign = rounded < 0 ? '-' : ''
-  const digits = Math.abs(rounded)
+  return `${sign}${Math.abs(rounded)
     .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')
-  return `${sign}${digits} BYN`
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}`
+}
+
+/** Форматирование денег: 212 000 руб. */
+export function formatMoney(value: number): string {
+  return `${formatNumber(value)} руб.`
 }
 
 /** Копирование в буфер с запасным вариантом для встроенных браузеров мессенджеров */

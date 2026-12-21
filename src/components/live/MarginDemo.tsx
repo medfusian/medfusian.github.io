@@ -11,7 +11,7 @@ import {
   TARGET_MARGIN,
   calcMargin,
 } from '../../data/liveDemo'
-import { cn, formatMoney } from '../../lib/utils'
+import { cn, formatMoney, formatNumber } from '../../lib/utils'
 
 export function MarginDemo() {
   const [supplierId, setSupplierId] = useState(SUPPLIERS[1].id)
@@ -32,7 +32,10 @@ export function MarginDemo() {
     <div className="grid gap-4 lg:grid-cols-12">
       {/* Управление */}
       <div className="rounded-xl border border-white/8 bg-[#0b0b0e] p-4 lg:col-span-5">
-        <p className="eyebrow text-muted">Поставщик</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="eyebrow text-muted">Поставщик</p>
+          <span className="text-[11px] text-muted">цена закупки, руб.</span>
+        </div>
         <div className="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Поставщик">
           {SUPPLIERS.map((item) => {
             const active = item.id === supplier.id
@@ -43,6 +46,7 @@ export function MarginDemo() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSupplierId(item.id)}
+                aria-label={`${item.name}, ${formatMoney(item.price)}`}
                 className={cn(
                   'rounded-lg border px-2 py-2 text-left transition-colors',
                   active
@@ -50,9 +54,12 @@ export function MarginDemo() {
                     : 'border-white/8 bg-white/[0.02] text-zinc-400 hover:border-white/14 hover:text-zinc-200',
                 )}
               >
-                <span className="block truncate text-[11px] sm:text-xs">{item.name}</span>
-                <span className="mt-0.5 block font-mono text-xs font-medium sm:text-sm">
-                  {item.price} BYN
+                <span className="block truncate text-[11px] sm:text-xs">
+                  <span className="sm:hidden">{item.short}</span>
+                  <span className="hidden sm:inline">{item.name}</span>
+                </span>
+                <span className="mt-0.5 block truncate font-mono text-xs font-medium sm:text-sm">
+                  {formatNumber(item.price)}
                 </span>
               </button>
             )
@@ -94,7 +101,7 @@ export function MarginDemo() {
       {/* Расчет и алерт */}
       <div className="grid gap-4 lg:col-span-7">
         <div className="rounded-xl border border-white/8 bg-[#0b0b0e] p-4">
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <Metric label="Цена продажи" shortLabel="Цена" value={formatMoney(calc.price)} />
             <Metric label="Комиссии" shortLabel="Комиссии" value={formatMoney(calc.fees)} />
             <Metric
@@ -146,16 +153,16 @@ export function MarginDemo() {
 
           <p className="mt-3 text-xs leading-relaxed text-zinc-400">
             Цена для маржи {TARGET_MARGIN}%:{' '}
-            <span className="font-mono text-zinc-200">{formatMoney(calc.targetPrice)}</span>.{' '}
+            <span className="font-mono text-zinc-200">{formatMoney(calc.targetPrice)}</span>{' '}
             {priceDiff <= 0 ? (
               <span>
                 Вы ниже конкурента на{' '}
-                <span className="font-mono text-emerald-400">{formatMoney(-priceDiff)}</span>.
+                <span className="font-mono text-emerald-400">{formatMoney(-priceDiff)}</span>
               </span>
             ) : (
               <span>
                 Вы выше конкурента на{' '}
-                <span className="font-mono text-zinc-200">{formatMoney(priceDiff)}</span>.
+                <span className="font-mono text-zinc-200">{formatMoney(priceDiff)}</span>
               </span>
             )}
           </p>
@@ -257,33 +264,35 @@ function Metric({
   tone?: 'neutral' | 'positive' | 'negative'
 }) {
   return (
-    <div className="min-w-0 rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-2">
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2.5 sm:block sm:px-2.5 sm:py-2">
       <p className="truncate text-[11px] text-muted">
         <span className="sm:hidden">{shortLabel}</span>
         <span className="hidden sm:inline">{label}</span>
       </p>
-      <p
-        className={cn(
-          'mt-0.5 truncate font-mono text-sm font-semibold sm:text-base',
-          tone === 'positive' && 'text-emerald-400',
-          tone === 'negative' && 'text-rose-400',
-          tone === 'neutral' && 'text-zinc-100',
-        )}
-      >
-        {value}
-      </p>
-      {hint ? (
+      <div className="flex shrink-0 items-baseline gap-2 sm:block">
         <p
           className={cn(
-            'font-mono text-[11px]',
-            tone === 'positive' && 'text-emerald-400/80',
-            tone === 'negative' && 'text-rose-400/80',
-            tone === 'neutral' && 'text-muted',
+            'font-mono text-sm font-semibold sm:mt-0.5 sm:text-base',
+            tone === 'positive' && 'text-emerald-400',
+            tone === 'negative' && 'text-rose-400',
+            tone === 'neutral' && 'text-zinc-100',
           )}
         >
-          {hint}
+          {value}
         </p>
-      ) : null}
+        {hint ? (
+          <p
+            className={cn(
+              'font-mono text-[11px]',
+              tone === 'positive' && 'text-emerald-400/80',
+              tone === 'negative' && 'text-rose-400/80',
+              tone === 'neutral' && 'text-muted',
+            )}
+          >
+            {hint}
+          </p>
+        ) : null}
+      </div>
     </div>
   )
 }

@@ -66,10 +66,10 @@ export const SCENARIOS: Scenario[] = [
       {
         kind: 'calc',
         rows: [
-          ['Гарнитур, 3.2 п.м. × 1 850', '5 920 BYN'],
-          ['Фурнитура и монтаж', '1 180 BYN'],
+          ['Гарнитур, 3.2 п.м. × 60 000', '192 000 руб.'],
+          ['Фурнитура и монтаж', '20 000 руб.'],
         ],
-        total: ['Итого ориентир', '7 100 BYN'],
+        total: ['Итого ориентир', '212 000 руб.'],
       },
       {
         kind: 'text',
@@ -79,7 +79,7 @@ export const SCENARIOS: Scenario[] = [
     fields: [
       { field: 'request', value: 'Кухня, расчет стоимости' },
       { field: 'params', value: '3.2 п.м. · МДФ · столешница 38 мм' },
-      { field: 'budget', value: '7 100 BYN (предварительно)' },
+      { field: 'budget', value: '212 000 руб. (предварительно)' },
     ],
     status: { label: 'Расчет отправлен', rank: 1, tone: 'cold' },
   },
@@ -92,8 +92,8 @@ export const SCENARIOS: Scenario[] = [
         kind: 'calc',
         rows: [
           ['Изготовление', '21 рабочий день'],
-          ['Доставка по Минску', '0 BYN'],
-          ['Доставка по области', '60 BYN'],
+          ['Доставка по Москве', '0 руб.'],
+          ['Доставка по области', '1 500 руб.'],
           ['Монтаж', '1 день'],
         ],
       },
@@ -104,7 +104,7 @@ export const SCENARIOS: Scenario[] = [
     ],
     fields: [
       { field: 'timing', value: '21 рабочий день' },
-      { field: 'delivery', value: 'Минск - 0 BYN, область - 60 BYN' },
+      { field: 'delivery', value: 'Москва - 0 руб., область - 1 500 руб.' },
     ],
     status: { label: 'Вопрос закрыт', rank: 1, tone: 'cold' },
   },
@@ -142,15 +142,15 @@ export type RadarMessage = {
 export const RADAR_POOL: RadarMessage[] = [
   {
     id: 'm1',
-    source: 'Telegram · «Кухни Минск»',
-    author: '@anna_minsk',
+    source: 'Telegram · «Кухни Москва»',
+    author: '@anna_msk',
     time: '12:41',
-    text: 'Всем привет! Ищу, кто делает кухни на заказ. Нужна кухня 3.2 метра, Минск, бюджет до 7 000 BYN. Посоветуйте проверенных?',
+    text: 'Всем привет! Ищу, кто делает кухни на заказ. Нужна кухня 3.2 метра, Москва, бюджет до 220 000 руб. Посоветуйте проверенных?',
     score: 9,
     signal: 'lead',
     reason: 'Прямой запрос исполнителя, указаны размер и бюджет',
     draft:
-      'Здравствуйте! Делаем кухни на заказ в Минске. Кухня 3.2 м с фасадами МДФ и столешницей 38 мм выходит около 7 100 BYN вместе с монтажом. Можем прислать 3 планировки и бесплатно приехать на замер. Удобно обсудить детали?',
+      'Здравствуйте! Делаем кухни на заказ. Кухня 3.2 м с фасадами МДФ и столешницей 38 мм выходит около 212 000 руб. вместе с монтажом. Можем прислать 3 планировки и бесплатно приехать на замер. Удобно обсудить детали?',
   },
   {
     id: 'm2',
@@ -198,17 +198,17 @@ export const RADAR_POOL: RadarMessage[] = [
   },
   {
     id: 'm6',
-    source: 'Telegram · «Кухни Минск»',
+    source: 'Telegram · «Кухни Москва»',
     author: '@olga_s',
     time: '13:05',
-    text: 'Всем доброго дня! Подскажите, где в Минске хороший магазин посуды?',
+    text: 'Всем доброго дня! Подскажите, где в Москве хороший магазин посуды?',
     score: 1,
     signal: 'noise',
     reason: 'Вопрос не по профилю, покупки нет',
   },
   {
     id: 'm7',
-    source: 'Telegram · «E-commerce Беларусь»',
+    source: 'Telegram · «E-commerce Россия»',
     author: '@artem_shop',
     time: '13:11',
     text: 'Нужен парсер цен поставщиков: 5 сайтов, обновление раз в час, выгрузка в таблицу. Кто возьмется?',
@@ -244,24 +244,24 @@ export const RADAR_POOL: RadarMessage[] = [
 
 /* ---------- Вкладка 3: Мониторинг цен и маржи ---------- */
 
-export type Supplier = { id: string; name: string; price: number; days: number; batch: string }
+export type Supplier = { id: string; name: string; short: string; price: number; days: number; batch: string }
 
 export const PRODUCT = {
   name: 'Фильтр для воды X-200',
-  competitorPrice: 690,
+  competitorPrice: 8900,
 } as const
 
 export const SUPPLIERS: Supplier[] = [
-  { id: 'a', name: 'Поставщик А', price: 420, days: 3, batch: 'от 10 шт.' },
-  { id: 'b', name: 'Поставщик Б', price: 395, days: 7, batch: 'от 20 шт.' },
-  { id: 'c', name: 'Поставщик В', price: 455, days: 1, batch: 'от 5 шт.' },
+  { id: 'a', name: 'Поставщик А', short: 'А', price: 5200, days: 3, batch: 'от 10 шт.' },
+  { id: 'b', name: 'Поставщик Б', short: 'Б', price: 4900, days: 7, batch: 'от 20 шт.' },
+  { id: 'c', name: 'Поставщик В', short: 'В', price: 5600, days: 1, batch: 'от 5 шт.' },
 ]
 
 export const FEES: Array<{ label: string; percent?: number; fixed?: number }> = [
   { label: 'Комиссия площадки', percent: 12 },
   { label: 'Реклама', percent: 5 },
   { label: 'Эквайринг', percent: 1.5 },
-  { label: 'Логистика', fixed: 8 },
+  { label: 'Логистика', fixed: 80 },
 ]
 
 /** Порог чистой маржи, при котором уходит алерт */

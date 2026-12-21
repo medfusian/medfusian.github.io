@@ -232,7 +232,10 @@ export function ManagerDemo() {
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-zinc-100">ИИ-менеджер</p>
-            <p className="truncate text-[11px] text-muted">WhatsApp · отвечает за секунды</p>
+            <p className="truncate text-[11px] text-muted">
+              <span className="min-[375px]:hidden">WhatsApp · онлайн</span>
+              <span className="hidden min-[375px]:inline">WhatsApp · отвечает за секунды</span>
+            </p>
           </div>
           <button
             type="button"
