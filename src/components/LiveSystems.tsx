@@ -62,7 +62,7 @@ export function LiveSystems() {
                 <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
               </div>
-              <span className="truncate font-mono text-[11px] text-muted">vlad.dev / live-demo</span>
+              <span className="truncate font-mono text-[11px] text-muted">medfusian / live-demo</span>
               <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                 симуляция

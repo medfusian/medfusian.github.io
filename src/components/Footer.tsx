@@ -6,14 +6,15 @@ export function Footer() {
   return (
     <footer className="border-t border-white/8 py-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span className="text-sm font-semibold tracking-tight text-zinc-100">
-            Vlad<span className="text-muted">.dev</span>
+        <div className="flex items-start gap-2.5 sm:items-center">
+          <span className="relative mt-[5px] flex h-2 w-2 shrink-0 sm:mt-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-          <span className="text-xs text-muted">
-            Влад - разработчик ИИ-систем, SaaS и автоматизации
-          </span>
+          <p className="text-sm leading-snug text-zinc-100">
+            <span className="font-semibold lowercase tracking-[-0.03em]">medfusian</span>
+            <span className="text-muted"> - разработка ИИ-систем, SaaS и автоматизации</span>
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
@@ -33,7 +34,7 @@ export function Footer() {
           >
             WhatsApp {CONTACTS.whatsapp.phone}
           </a>
-          <span>© {year} Vlad.dev</span>
+          <span>© {year} medfusian</span>
         </div>
       </div>
     </footer>

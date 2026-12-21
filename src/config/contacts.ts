@@ -16,8 +16,7 @@ export const CONTACTS = {
 } as const
 
 export const SITE = {
-  name: 'Vlad.dev',
-  owner: 'Влад',
-  role: 'разработчик ИИ-систем, SaaS и автоматизации',
+  name: 'medfusian',
+  role: 'разработка ИИ-систем, SaaS и автоматизации',
   url: 'https://medfusian.github.io/',
 } as const

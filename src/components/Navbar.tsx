@@ -69,15 +69,9 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <a
-            href="#top"
-            className="flex flex-col leading-none"
-            aria-label="Vlad.dev, наверх"
-          >
-            <span className="flex items-center gap-2 text-base font-semibold tracking-tight text-zinc-50">
-              <span>
-                Vlad<span className="text-muted">.dev</span>
-              </span>
+          <a href="#top" className="flex flex-col leading-none">
+            <span className="flex items-center gap-2 text-[17px] font-semibold lowercase tracking-[-0.03em] text-zinc-50">
+              <span>medfusian</span>
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
